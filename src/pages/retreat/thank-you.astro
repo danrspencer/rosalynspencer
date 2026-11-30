@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RetreatSubNav from '../../components/RetreatSubNav.astro';
+---
+
+<BaseLayout
+  title="Thank You — Longthwaite Writers' Retreat"
+  description="Thanks for getting in touch with Longthwaite Writers' Retreat."
+  section="retreat"
+>
+  <RetreatSubNav />
+
+  <div class="max-w-2xl mx-auto px-6 pt-20 pb-24 text-center">
+    <p class="font-sans text-forest text-sm uppercase tracking-widest mb-4">Message Sent</p>
+    <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-ink mb-4">Thank You</h1>
+    <p class="font-sans text-warm-400 text-lg mb-12">
+      Your message has been sent. We'll get back to you as soon as we can.
+    </p>
+
+    <a
+      href="/retreat"
+      class="font-sans text-sm font-medium tracking-wide px-6 py-3 rounded-full bg-forest text-white hover:bg-forest-light transition-colors inline-block"
+    >
+      Back to the Retreat
+    </a>
+  </div>
+
+</BaseLayout>

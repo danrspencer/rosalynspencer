@@ -4,4 +4,78 @@
 /about-1  /about  301
 /shop     /book   301
 
+# More legacy Wix URLs, gathered from the Wayback Machine (web.archive.org)
+# after a stale link in an old email 404'd.
+
+# Old blog/article posts — the new site lists these on one Articles page
+# rather than as separate permalinks, so they all point there.
+/blog                                                          /writing  301
+/blog/categories/articles                                     /writing  301
+/blog/categories/events                                        /retreat  301
+/blog/categories/podcasts                                      /writing  301
+/blog/date/2016-05                                              /writing  301
+/blog/page/2                                                    /writing  301
+/blog/page/3                                                    /writing  301
+/blog/page/4                                                    /writing  301
+/blog/page/5                                                    /writing  301
+/blog/tag/*                                                     /writing  301
+/news                                                           /writing  301
+/talks                                                          /writing  301
+/single-post/*                                                  /writing  301
+/post/small-is-beautiful-the-green-parent                       /writing  301
+/post/earth-matters-nursery-world                                /writing  301
+/post/feeling-special-nursery-world                              /writing  301
+/post/class-of-their-own-nursery-world                           /writing  301
+/post/my-trip-to-denmark-human-scale-education                   /writing  301
+/post/keeping-calm-nursery-world                                 /writing  301
+/post/lessons-from-a-small-world-yorkshire-post                  /writing  301
+/post/small-schools-two-case-studies-human-scale-education       /writing  301
+/post/home-schooling-research-findings                           /writing  301
+/post/why-i-started-my-own-school-natural-parent                 /writing  301
+/post/small-schools-learning-communities-campaign                /writing  301
+/post/the-lincolnite-the-rise-of-home-education-in-lincolnshire   /writing  301
+/post/workshop-setting-up-a-small-school-or-learning-community    /writing  301
+/post/about-learning-podcast                                     /writing  301
+/small-is-beautiful                                              /writing  301
+/earth-matters                                                   /writing  301
+/feeling-special                                                 /writing  301
+/copy-of-feeling-special                                         /writing  301
+/copy-of-feeling-special-1                                       /writing  301
+/class-of-their-own                                              /writing  301
+/my-trip-to-denmark                                               /writing  301
+/copy-of-my-trip-to-denmark                                       /writing  301
+/keeping-calm                                                     /writing  301
+/copy-of-keeping-calm                                             /writing  301
+/lessons-from-a-small-world                                       /writing  301
+/copy-of-lessons-from-a-small-world                               /writing  301
+/small-schools-two-case-studies                                   /writing  301
+/copy-of-small-schools-two-case-stu                               /writing  301
+/home-schooling-research                                          /writing  301
+/copy-of-home-schooling-research-fin                              /writing  301
+/why-i-started-my-own-school                                      /writing  301
+/turning-failure-into-success                                     /writing  301
+
+# The book itself — "Why I Started a Small School" was a Wix product page.
+/post/why-i-started-a-small-school                                /book  301
+/product-page/why-i-started-a-small-school                        /book  301
+/product-page/why-i-started-a-small-school-ebook                  /book  301
+/cart-page                                                        /book  301
+
+# About / profile pages.
+/about-me                                /about  301
+/profile/*                               /about  301
+/services-for-parents                    /about  301
+/services-for-schools                    /about  301
+
+# Old Wix "legacy URL" .php paths and stray placeholder pages.
+/index.php                               /         301
+/contact.php                             /contact  301
+/links.php                               /links    301
+/general-1                               /         301
+/general-1-1                             /         301
+/blank                                   /         301
+/education/*                             /about    301
+/parenting/*                             /about    301
+/writing/rosalyn_spencer_writing.php     /writing  301
+
 # Anything else stale falls through to the custom 404 page (src/pages/404.astro).
