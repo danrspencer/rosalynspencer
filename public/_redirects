@@ -10,6 +10,7 @@
 # Old blog/article posts — the new site lists these on one Articles page
 # rather than as separate permalinks, so they all point there.
 /blog                                                          /writing  301
+/blog-feed.xml                                                  /writing  301
 /blog/categories/articles                                     /writing  301
 /blog/categories/events                                        /retreat  301
 /blog/categories/podcasts                                      /writing  301
