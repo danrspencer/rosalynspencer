@@ -98,10 +98,14 @@ const agreements = [
 
       <button
         type="submit"
-        class="w-full bg-forest text-white font-sans text-sm font-medium tracking-wide py-3 rounded-full hover:bg-forest-light transition-colors"
+        class="w-full bg-forest text-white font-sans text-sm font-medium tracking-wide py-3 rounded-full hover:bg-forest-light transition-colors disabled:opacity-60"
       >
         Submit Application
       </button>
+      <p id="form-error" class="hidden font-sans text-sm text-red-600 text-center">
+        Sorry, something went wrong submitting your application. Please try again, or email
+        <a href="mailto:longthwaiteretreat@gmail.com" class="underline">longthwaiteretreat@gmail.com</a> directly.
+      </p>
     </form>
 
     <p class="font-sans text-sm text-warm-400 leading-relaxed mt-8 pt-8 border-t border-warm-200">
@@ -113,3 +117,39 @@ const agreements = [
   </div>
 
 </BaseLayout>
+
+<script>
+  // Submit via fetch rather than a plain POST navigation — a native form POST
+  // can leave mobile browsers showing a "Confirm Form Resubmission" error if
+  // the tab gets backgrounded and killed mid-submit. Falls back to a normal
+  // POST (still working, just without this protection) if JS doesn't run.
+  const form = document.querySelector('form[name="membership-application"]') as HTMLFormElement | null;
+  const errorMessage = document.getElementById('form-error');
+  const submitButton = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    errorMessage?.classList.add('hidden');
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Submitting…';
+    }
+
+    try {
+      const body = new URLSearchParams(Array.from(new FormData(form).entries()) as [string, string][]);
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+      });
+      if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
+      window.location.href = form.action;
+    } catch {
+      errorMessage?.classList.remove('hidden');
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit Application';
+      }
+    }
+  });
+</script>
