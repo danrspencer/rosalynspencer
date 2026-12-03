@@ -79,14 +79,17 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
           <textarea id="special-requirements" name="special-requirements" rows="2" class={inputClass} placeholder="Leave blank if none"></textarea>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label for="emergency-contact-name" class={labelClass}>Emergency contact details &mdash; name</label>
-            <input type="text" id="emergency-contact-name" name="emergency-contact-name" class={inputClass} />
-          </div>
-          <div>
-            <label for="emergency-contact-phone" class={labelClass}>Emergency contact details &mdash; telephone number</label>
-            <input type="tel" id="emergency-contact-phone" name="emergency-contact-phone" class={inputClass} />
+        <div>
+          <span class={labelClass}>Emergency contact details</span>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="emergency-contact-name" class={labelClass}>Name</label>
+              <input type="text" id="emergency-contact-name" name="emergency-contact-name" class={inputClass} />
+            </div>
+            <div>
+              <label for="emergency-contact-phone" class={labelClass}>Telephone number</label>
+              <input type="tel" id="emergency-contact-phone" name="emergency-contact-phone" class={inputClass} />
+            </div>
           </div>
         </div>
       </fieldset>
