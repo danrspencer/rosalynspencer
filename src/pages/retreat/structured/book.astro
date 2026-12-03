@@ -8,7 +8,7 @@ const experienceOptions = [
   'Written a full manuscript',
   'Published author',
   'Currently studying writing or literature',
-  'Other (please specify below)',
+  'Other',
 ];
 
 const goalOptions = [
@@ -27,7 +27,7 @@ const hearAboutOptions = [
   'Word of mouth',
   'Social media',
   'Email',
-  'Other (please specify below)',
+  'Other',
 ];
 
 const inputClass = 'w-full font-sans text-sm bg-white border border-warm-200 rounded-lg px-4 py-2.5 text-ink placeholder-warm-200 focus:outline-none focus:border-forest transition-colors';
@@ -97,10 +97,14 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
         <div class="space-y-2">
           {experienceOptions.map((opt) => (
             <label class="flex items-center gap-2 font-sans text-sm text-ink-light">
-              <input type="radio" name="writing-experience" value={opt} class="accent-forest" />
+              <input type="checkbox" name="writing-experience" value={opt} class="accent-forest" />
               {opt}
             </label>
           ))}
+        </div>
+        <div id="writing-experience-other-wrapper" class="hidden mt-2">
+          <label for="writing-experience-other" class={labelClass}>Please specify</label>
+          <input type="text" id="writing-experience-other" name="writing-experience-other" class={inputClass} />
         </div>
       </fieldset>
 
@@ -123,10 +127,14 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
         <div class="space-y-2">
           {hearAboutOptions.map((opt) => (
             <label class="flex items-center gap-2 font-sans text-sm text-ink-light">
-              <input type="radio" name="heard-about-us" value={opt} class="accent-forest" />
+              <input type="checkbox" name="heard-about-us" value={opt} class="accent-forest" />
               {opt}
             </label>
           ))}
+        </div>
+        <div id="heard-about-us-other-wrapper" class="hidden mt-2">
+          <label for="heard-about-us-other" class={labelClass}>Please specify</label>
+          <input type="text" id="heard-about-us-other" name="heard-about-us-other" class={inputClass} />
         </div>
       </fieldset>
 
@@ -158,7 +166,7 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
 
       <div>
         <label for="additional-info" class={labelClass}>Anything else you&rsquo;d like to add?</label>
-        <textarea id="additional-info" name="additional-info" rows="4" class={inputClass} placeholder="Including details for any 'Other' answers above"></textarea>
+        <textarea id="additional-info" name="additional-info" rows="4" class={inputClass}></textarea>
       </div>
 
       <button
@@ -184,6 +192,23 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
   const form = document.querySelector('form[name="retreat-booking"]') as HTMLFormElement | null;
   const errorMessage = document.getElementById('form-error');
   const submitButton = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+
+  // Reveal the "please specify" box only while its group's "Other" checkbox is ticked.
+  function setupOtherToggle(checkboxName: string, wrapperId: string) {
+    const wrapper = document.getElementById(wrapperId);
+    const checkboxes = Array.from(
+      document.querySelectorAll<HTMLInputElement>(`input[name="${checkboxName}"]`)
+    );
+    const update = () => {
+      const otherChecked = checkboxes.some((cb) => cb.value === 'Other' && cb.checked);
+      wrapper?.classList.toggle('hidden', !otherChecked);
+    };
+    checkboxes.forEach((cb) => cb.addEventListener('change', update));
+    update();
+  }
+
+  setupOtherToggle('writing-experience', 'writing-experience-other-wrapper');
+  setupOtherToggle('heard-about-us', 'heard-about-us-other-wrapper');
 
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
