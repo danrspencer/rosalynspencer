@@ -18,7 +18,7 @@ const goalOptions = [
   'Develop a current writing project',
   'Start something new',
   'Relax and recharge creatively',
-  'Other (please specify below)',
+  'Other',
 ];
 
 const hearAboutOptions = [
@@ -119,6 +119,10 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
             </label>
           ))}
         </div>
+        <div id="goals-other-wrapper" class="hidden mt-2">
+          <label for="goals-other" class={labelClass}>Please specify</label>
+          <input type="text" id="goals-other" name="goals-other" class={inputClass} />
+        </div>
       </fieldset>
 
       <!-- How did you hear about us -->
@@ -208,6 +212,7 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
   }
 
   setupOtherToggle('writing-experience', 'writing-experience-other-wrapper');
+  setupOtherToggle('goals', 'goals-other-wrapper');
   setupOtherToggle('heard-about-us', 'heard-about-us-other-wrapper');
 
   form?.addEventListener('submit', async (event) => {
