@@ -54,7 +54,7 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
         <legend class="font-serif text-xl text-ink mb-1">Your details</legend>
 
         <div>
-          <label for="name" class={labelClass}>Name</label>
+          <label for="name" class={labelClass}>Your name</label>
           <input type="text" id="name" name="name" required class={inputClass} placeholder="Your name" />
         </div>
 
@@ -69,7 +69,7 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
             <input type="email" id="email" name="email" required class={inputClass} placeholder="your@email.com" />
           </div>
           <div>
-            <label for="phone" class={labelClass}>Telephone number</label>
+            <label for="phone" class={labelClass}>Your telephone number</label>
             <input type="tel" id="phone" name="phone" class={inputClass} />
           </div>
         </div>
@@ -79,17 +79,14 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
           <textarea id="special-requirements" name="special-requirements" rows="2" class={inputClass} placeholder="Leave blank if none"></textarea>
         </div>
 
-        <div>
-          <span class={labelClass}>Emergency contact details</span>
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="emergency-contact-name" class={labelClass}>Name</label>
-              <input type="text" id="emergency-contact-name" name="emergency-contact-name" class={inputClass} />
-            </div>
-            <div>
-              <label for="emergency-contact-phone" class={labelClass}>Telephone number</label>
-              <input type="tel" id="emergency-contact-phone" name="emergency-contact-phone" class={inputClass} />
-            </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="emergency-contact-name" class={labelClass}>Emergency contact name</label>
+            <input type="text" id="emergency-contact-name" name="emergency-contact-name" class={inputClass} />
+          </div>
+          <div>
+            <label for="emergency-contact-phone" class={labelClass}>Emergency contact phone</label>
+            <input type="tel" id="emergency-contact-phone" name="emergency-contact-phone" class={inputClass} />
           </div>
         </div>
       </fieldset>
@@ -106,7 +103,7 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
           ))}
         </div>
         <div id="writing-experience-other-wrapper" class="hidden mt-2">
-          <label for="writing-experience-other" class={labelClass}>Please specify</label>
+          <label for="writing-experience-other" class={labelClass}>Please specify your writing experience</label>
           <input type="text" id="writing-experience-other" name="writing-experience-other" class={inputClass} />
         </div>
       </fieldset>
@@ -123,7 +120,7 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
           ))}
         </div>
         <div id="goals-other-wrapper" class="hidden mt-2">
-          <label for="goals-other" class={labelClass}>Please specify</label>
+          <label for="goals-other" class={labelClass}>Please specify what you would like to achieve</label>
           <input type="text" id="goals-other" name="goals-other" class={inputClass} />
         </div>
       </fieldset>
@@ -140,7 +137,7 @@ const labelClass = 'block font-sans text-sm text-ink-light mb-1.5';
           ))}
         </div>
         <div id="heard-about-us-other-wrapper" class="hidden mt-2">
-          <label for="heard-about-us-other" class={labelClass}>Please specify</label>
+          <label for="heard-about-us-other" class={labelClass}>Please specify how you heard about us</label>
           <input type="text" id="heard-about-us-other" name="heard-about-us-other" class={inputClass} />
         </div>
       </fieldset>
